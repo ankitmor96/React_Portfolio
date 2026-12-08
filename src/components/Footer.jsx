@@ -1,110 +1,129 @@
 import React from 'react';
-import { ArrowUp, Mail, Code2 } from 'lucide-react';
-import { Github, Linkedin } from './Icons';
+import { Code2, Link as LinkIcon, Mail, User, FolderGit2, Briefcase, Cpu, Download, Heart, Coffee } from 'lucide-react';
+import { GitHubBrandIcon, LinkedInBrandIcon } from './TechIcons';
+
+const CURRENT_YEAR = new Date().getFullYear();
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-
-  const scrollToTop = (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
   return (
-    <footer className="footer-root">
-      <div className="footer-container">
-        
-        {/* Top footer row with info and quick actions */}
-        <div className="footer-top-row">
-          <div className="footer-brand">
-            <div className="footer-logo">
-              <div className="logo-badge">
-                <Code2 size={20} className="logo-icon" />
-              </div>
-              <span className="footer-name">Ankit Mor</span>
+    <footer className="footer-section bg-dev-pattern">
+      <div className="container-xl">
+        <div className="footer-grid-3">
+          {/* Brand Column */}
+          <div>
+            <div className="brand-link" style={{ fontSize: '1.3rem', marginBottom: '0.75rem' }}>
+              <Code2 size={24} className="led-glow" style={{ color: '#4ade80' }} />
+              <span>ankit mor</span>
             </div>
-            <p className="footer-title">
-              Full-Stack Developer — MERN Stack
+            <p style={{ color: '#d1d5db', fontSize: '0.94rem', maxWidth: '330px', lineHeight: 1.65 }}>
+              Building scalable MERN Stack web apps, RESTful APIs, and clean user experiences.
             </p>
-            <p className="footer-desc">
-              Building scalable, efficient web applications and RESTful APIs with modern technologies.
-            </p>
-          </div>
-
-          <div className="footer-links-group">
-            <h4 className="footer-heading">Social & Connect</h4>
-            <div className="footer-social-links">
+            <div className="social-icon-row" style={{ marginTop: '1.25rem' }}>
               <a
                 href="https://github.com/ankitmor96/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-social-item"
-                aria-label="GitHub Profile"
+                className="social-circle-link"
+                aria-label="GitHub"
               >
-                <Github size={18} />
-                <span>GitHub</span>
+                <GitHubBrandIcon size={18} />
               </a>
-
               <a
                 href="https://www.linkedin.com/in/ankit-mor/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="footer-social-item"
-                aria-label="LinkedIn Profile"
+                className="social-circle-link"
+                aria-label="LinkedIn"
               >
-                <Linkedin size={18} />
-                <span>LinkedIn</span>
+                <LinkedInBrandIcon size={18} />
               </a>
-
               <a
                 href="mailto:ankitmor1811@gmail.com"
-                className="footer-social-item"
-                aria-label="Send Email"
+                className="social-circle-link"
+                aria-label="Email"
               >
                 <Mail size={18} />
-                <span>ankitmor1811@gmail.com</span>
               </a>
             </div>
           </div>
 
-          <div className="footer-nav-col">
-            <h4 className="footer-heading">Navigation</h4>
-            <ul className="footer-nav-list">
-              <li><a href="#home">Home</a></li>
-              <li><a href="#work">Projects</a></li>
-              <li><a href="#skills">Skills</a></li>
-              <li><a href="#education">Education</a></li>
-              <li><a href="#contact">Contact</a></li>
+          {/* Quick Links */}
+          <div>
+            <h4 className="footer-heading">
+              <LinkIcon size={17} />
+              <span>Quick Links</span>
+            </h4>
+            <ul className="footer-links-list">
+              <li>
+                <a href="#about">
+                  <User size={15} />
+                  <span>About</span>
+                </a>
+              </li>
+              <li>
+                <a href="#experience">
+                  <Briefcase size={15} />
+                  <span>Experience (Techish)</span>
+                </a>
+              </li>
+              <li>
+                <a href="#skills">
+                  <Cpu size={15} />
+                  <span>Skills</span>
+                </a>
+              </li>
+              <li>
+                <a href="#projects">
+                  <FolderGit2 size={15} />
+                  <span>Projects</span>
+                </a>
+              </li>
+              <li>
+                <a href="#contact">
+                  <Mail size={15} />
+                  <span>Contact</span>
+                </a>
+              </li>
             </ul>
           </div>
+
+          {/* Resume & Availability */}
+          <div>
+            <h4 className="footer-heading">
+              <Download size={17} />
+              <span>Resume &amp; Hiring</span>
+            </h4>
+            <p style={{ color: '#d1d5db', fontSize: '0.92rem', marginBottom: '1rem', lineHeight: 1.6 }}>
+              Open to Full-Stack / MERN Developer roles. Grab a copy of my latest resume anytime.
+            </p>
+            <a
+              href="/assets/Ankit_Mor_Resume.pdf"
+              download="Ankit_Mor_Resume.pdf"
+              className="btn-emerald"
+              style={{ width: '100%' }}
+            >
+              <Download size={17} />
+              <span>Download Resume (PDF)</span>
+            </a>
+          </div>
         </div>
 
-        {/* Divider */}
-        <div className="footer-divider" />
-
-        {/* Bottom footer row with copyright and Back to Top button */}
-        <div className="footer-bottom-row">
-          <div className="footer-copyright">
-            <span>© {currentYear} <strong>Ankit Mor</strong>. All rights reserved.</span>
-            <span className="footer-tagline">Crafted with React & Clean Code.</span>
+        <div className="footer-bottom">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+            <span>© {CURRENT_YEAR} ankit mor. Crafted with</span>
+            <Heart size={15} color="#4ade80" fill="#4ade80" />
+            <span>and</span>
+            <Coffee size={15} color="#4ade80" />
+            <span>.</span>
           </div>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="btn-back-to-top"
-            aria-label="Back to Top"
-          >
-            <span>Back to Top</span>
-            <div className="arrow-icon-circle">
-              <ArrowUp size={16} />
-            </div>
-          </button>
+          <div style={{ display: 'flex', gap: '1.25rem' }}>
+            <a href="#home" style={{ color: '#9ca3af' }}>Back to Top</a>
+            <a href="https://github.com/ankitmor96/" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}>
+              GitHub
+            </a>
+          </div>
         </div>
-
       </div>
     </footer>
   );

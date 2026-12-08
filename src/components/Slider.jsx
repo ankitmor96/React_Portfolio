@@ -5,7 +5,6 @@ import {
   Download, 
   Terminal, 
   MapPin, 
-  Sparkles, 
   CheckCircle,
   Database,
   Layers,

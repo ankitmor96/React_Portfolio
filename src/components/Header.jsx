@@ -1,51 +1,45 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Download, Code2, ArrowUpRight } from 'lucide-react';
+import { Code2, Download, Menu, X, ArrowUpRight } from 'lucide-react';
+
+const NAV_LINKS = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Contact', href: '#contact' },
+];
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 30) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+      const scrollY = window.scrollY + 140;
+      const sectionIds = NAV_LINKS.map((item) => item.href.replace('#', ''));
 
-      // Track active section
-      const sections = ['home', 'work', 'skills', 'education', 'contact'];
-      const scrollPosition = window.scrollY + 160;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
+          if (scrollY >= top && scrollY < top + height) {
+            setActiveSection(id);
             break;
           }
         }
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { label: 'Home', href: '#home' },
-    { label: 'Work & Projects', href: '#work' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Education', href: '#education' },
-    { label: 'Contact', href: '#contact' },
-  ];
-
-  const handleNavClick = (e, href) => {
+  const scrollTo = (e, href) => {
     e.preventDefault();
-    setMobileMenuOpen(false);
+    setMobileOpen(false);
     const target = document.querySelector(href);
     if (target) {
       target.scrollIntoView({ behavior: 'smooth' });
@@ -53,97 +47,86 @@ const Header = () => {
   };
 
   return (
-    <header className={`header-root ${isScrolled ? 'scrolled' : ''}`}>
-      <div className="header-container">
-        {/* Brand / Logo */}
-        <a 
-          href="#home" 
-          onClick={(e) => handleNavClick(e, '#home')}
-          className="brand-logo"
-        >
-          <div className="logo-badge">
-            <Code2 size={20} className="logo-icon" />
-          </div>
-          <div className="brand-text">
-            <span className="brand-name">Ankit Mor<span className="brand-dot">.</span></span>
-            <span className="brand-sub">MERN Stack Dev</span>
-          </div>
+    <header className="navbar-root">
+      <div className="navbar-inner">
+        <a href="#home" onClick={(e) => scrollTo(e, '#home')} className="brand-link">
+          <Code2 size={24} className="led-glow" style={{ color: '#4ade80' }} />
+          <span>
+            ankit mor<span className="brand-cursor" aria-hidden="true" />
+          </span>
         </a>
 
-        {/* Desktop Navigation */}
-        <nav className="desktop-nav">
-          <ul className="nav-list">
-            {navLinks.map((link) => {
-              const sectionId = link.href.replace('#', '');
-              const isActive = activeSection === sectionId;
+        <nav aria-label="Main navigation">
+          <ul className="nav-links-desktop">
+            {NAV_LINKS.map((link) => {
+              const id = link.href.replace('#', '');
+              const isActive = activeSection === id;
               return (
-                <li key={link.label}>
+                <li key={id}>
                   <a
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    onClick={(e) => scrollTo(e, link.href)}
+                    className={`nav-item-link ${isActive ? 'active' : ''}`}
                   >
                     {link.label}
-                    {isActive && <span className="nav-indicator" />}
+                    <span className="nav-underline" />
                   </a>
                 </li>
               );
             })}
           </ul>
-
-          <div className="header-actions">
-            <a
-              href="/assets/Ankit_Mor_Resume.pdf"
-              download="Ankit_Mor_Resume.pdf"
-              className="btn-resume-header"
-              title="Download original resume PDF"
-            >
-              <Download size={16} />
-              <span>Resume</span>
-            </a>
-          </div>
         </nav>
 
-        {/* Mobile Menu Toggle Button */}
-        <button
-          type="button"
-          className="mobile-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileMenuOpen}
-        >
-          {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="nav-right-actions">
+          <a
+            href="/assets/Ankit_Mor_Resume.pdf"
+            download="Ankit_Mor_Resume.pdf"
+            className="btn-nav-resume btn-nav-resume-desktop"
+          >
+            <Download size={15} />
+            <span>Resume</span>
+          </a>
+
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
-      <div className={`mobile-nav-drawer ${mobileMenuOpen ? 'open' : ''}`}>
-        <ul className="mobile-nav-list">
-          {navLinks.map((link) => {
-            const sectionId = link.href.replace('#', '');
-            const isActive = activeSection === sectionId;
+      <div className={`mobile-drawer ${mobileOpen ? 'open' : ''}`}>
+        <ul className="mobile-drawer-list">
+          {NAV_LINKS.map((link) => {
+            const id = link.href.replace('#', '');
+            const isActive = activeSection === id;
             return (
-              <li key={link.label}>
+              <li key={id}>
                 <a
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className={`mobile-nav-link ${isActive ? 'active' : ''}`}
+                  onClick={(e) => scrollTo(e, link.href)}
+                  className={`mobile-drawer-link ${isActive ? 'active' : ''}`}
                 >
-                  {link.label}
-                  <ArrowUpRight size={16} className="mobile-link-arrow" />
+                  <span>{link.label}</span>
+                  <ArrowUpRight size={16} />
                 </a>
               </li>
             );
           })}
-          <li className="mobile-action-item">
+          <li style={{ marginTop: '0.5rem' }}>
             <a
               href="/assets/Ankit_Mor_Resume.pdf"
               download="Ankit_Mor_Resume.pdf"
-              className="btn-resume-mobile"
-              onClick={() => setMobileMenuOpen(false)}
+              className="btn-emerald"
+              style={{ width: '100%' }}
+              onClick={() => setMobileOpen(false)}
             >
-              <Download size={18} />
-              <span>Download Resume (PDF)</span>
+              <Download size={17} />
+              <span>Download Resume</span>
             </a>
           </li>
         </ul>
