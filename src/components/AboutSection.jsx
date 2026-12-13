@@ -1,30 +1,38 @@
 import React from 'react';
 import { User, Code2 } from 'lucide-react';
+import { useReveal, useCountUp } from '../utils/useReveal';
+import SpotlightCard from './SpotlightCard';
 
 const TOOLBOX_PILLS = [
-  { label: 'JavaScript (ES6+)', bg: 'rgba(234, 179, 8, 0.12)', border: 'rgba(250, 204, 21, 0.45)', color: '#facc15' },
-  { label: 'React.js', bg: 'rgba(56, 189, 248, 0.12)', border: 'rgba(56, 189, 248, 0.45)', color: '#38bdf8' },
-  { label: 'Node.js', bg: 'rgba(34, 197, 94, 0.12)', border: 'rgba(74, 222, 128, 0.45)', color: '#4ade80' },
-  { label: 'Express.js', bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.4)', color: '#e2e8f0' },
-  { label: 'MongoDB', bg: 'rgba(16, 185, 129, 0.12)', border: 'rgba(52, 211, 153, 0.45)', color: '#34d399' },
-  { label: 'TypeScript', bg: 'rgba(59, 130, 246, 0.12)', border: 'rgba(96, 165, 250, 0.45)', color: '#60a5fa' },
-  { label: 'HTML5 & CSS3', bg: 'rgba(249, 115, 22, 0.12)', border: 'rgba(251, 146, 60, 0.45)', color: '#fb923c' },
-  { label: 'Bootstrap5', bg: 'rgba(168, 85, 247, 0.12)', border: 'rgba(192, 132, 252, 0.45)', color: '#c084fc' },
-  { label: 'Docker & AWS', bg: 'rgba(14, 165, 233, 0.12)', border: 'rgba(56, 189, 248, 0.45)', color: '#38bdf8' },
-  { label: 'Git & CI/CD', bg: 'rgba(244, 63, 94, 0.12)', border: 'rgba(251, 113, 133, 0.45)', color: '#fb7185' },
+  'JavaScript (ES6+)',
+  'React.js',
+  'Node.js',
+  'Express.js',
+  'MongoDB',
+  'TypeScript',
+  'RESTful APIs',
+  'JWT & OAuth 2.0',
+  'Docker & AWS',
+  'Git & CI/CD',
 ];
 
 const PROFICIENCY = [
   { label: 'Backend (Node.js, Express, REST APIs, Auth)', pct: 90 },
   { label: 'Frontend (React.js, JS ES6+, HTML5/CSS3)', pct: 85 },
-  { label: 'Databases & Cloud (MongoDB, MySQL, Docker, AWS)', pct: 80 },
+  { label: 'Databases & Cloud (MongoDB, MySQL, Docker, AWS)', pct: 82 },
 ];
 
 const AboutSection = () => {
+  const [sectionRef, isVisible] = useReveal(0.15);
+  const monthsCount = useCountUp(6, isVisible, 900);
+  const apisCount = useCountUp(400, isVisible, 1250);
+  const projectsCount = useCountUp(10, isVisible, 1000);
+  const techCount = useCountUp(16, isVisible, 1100);
+
   return (
-    <section id="about" className="section-band section-pad">
+    <section id="about" ref={sectionRef} className="section-band section-pad">
       <div className="container-xl">
-        <div className="section-head">
+        <div className={`section-head reveal-top ${isVisible ? 'visible' : ''}`}>
           <h2 className="section-title">
             About <span className="accent">Me</span>
           </h2>
@@ -33,14 +41,34 @@ const AboutSection = () => {
           </p>
         </div>
 
+        {/* Animated Counters Strip (Left, Top, Bottom, Right) */}
+        <div className="stats-strip-4">
+          <SpotlightCard className={`stat-counter-card reveal-left ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '80ms' }}>
+            <div className="stat-counter-num">{monthsCount} Months</div>
+            <div className="stat-counter-label">Internship @ Techish Innovation</div>
+          </SpotlightCard>
+          <SpotlightCard className={`stat-counter-card reveal-top ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '200ms' }}>
+            <div className="stat-counter-num">{apisCount}+</div>
+            <div className="stat-counter-label">APIs Built &amp; Tested</div>
+          </SpotlightCard>
+          <SpotlightCard className={`stat-counter-card reveal-bottom ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '320ms' }}>
+            <div className="stat-counter-num">{projectsCount}+</div>
+            <div className="stat-counter-label">Projects Completed</div>
+          </SpotlightCard>
+          <SpotlightCard className={`stat-counter-card reveal-right ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '440ms' }}>
+            <div className="stat-counter-num">{techCount}+</div>
+            <div className="stat-counter-label">MERN, Cloud &amp; Tools</div>
+          </SpotlightCard>
+        </div>
+
         <div className="about-profile-banner">
-          <div className="about-profile-name">ankit mor</div>
+          <div className="about-profile-name">Ankit Mor</div>
           <div className="about-profile-role">Full-Stack Developer — MERN Stack</div>
         </div>
 
         <div className="two-col-grid">
-          {/* Who I Am */}
-          <div className="dark-card">
+          {/* Who I Am (From Left) */}
+          <SpotlightCard className={`dark-card reveal-left ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '160ms' }}>
             <h3 className="card-heading-row">
               <User size={21} className="card-heading-icon" />
               <span>Who I Am</span>
@@ -48,22 +76,22 @@ const AboutSection = () => {
 
             <p className="about-bio-p">
               I&apos;m a Full-Stack Developer specializing in the MERN stack (MongoDB, Express.js, React.js, and Node.js),
-              with hands-on industry experience gained during my <strong style={{ color: '#4ade80' }}>4-month internship at Techish Innovation</strong>.
+              with hands-on industry experience gained during my <strong style={{ color: 'var(--accent)' }}>6-month internship at Techish Innovation</strong>.
             </p>
 
             <p className="about-bio-p">
               I enjoy turning ideas into reliable, scalable web applications—from designing secure JWT &amp; OAuth 2.0 authentication
-              and payment-integrated REST APIs to crafting clean, responsive frontends.
+              and Razorpay payment workflows to crafting clean, responsive React UIs.
             </p>
 
             <div className="about-quick-facts">
               <div className="quick-fact-item">
                 <div className="quick-fact-label">Internship</div>
-                <div className="quick-fact-val" style={{ color: '#4ade80' }}>Techish Innovation (4m)</div>
+                <div className="quick-fact-val" style={{ color: 'var(--accent)' }}>Techish Innovation (6m)</div>
               </div>
               <div className="quick-fact-item">
-                <div className="quick-fact-label">Education</div>
-                <div className="quick-fact-val">BCA · 7.92 / 10 CGPA</div>
+                <div className="quick-fact-label">Specialization</div>
+                <div className="quick-fact-val">MERN Stack &amp; APIs</div>
               </div>
               <div className="quick-fact-item">
                 <div className="quick-fact-label">Location</div>
@@ -74,10 +102,10 @@ const AboutSection = () => {
                 <div className="quick-fact-val">Gujarati · Hindi · English</div>
               </div>
             </div>
-          </div>
+          </SpotlightCard>
 
-          {/* My Toolbox */}
-          <div className="dark-card">
+          {/* My Toolbox (From Right) */}
+          <SpotlightCard className={`dark-card reveal-right ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '320ms' }}>
             <h3 className="card-heading-row">
               <Code2 size={21} className="card-heading-icon" />
               <span>My Toolbox</span>
@@ -91,28 +119,23 @@ const AboutSection = () => {
                     <span className="progress-pct">{item.pct}%</span>
                   </div>
                   <div className="progress-track">
-                    <div className="progress-fill" style={{ width: `${item.pct}%` }} />
+                    <div
+                      className="progress-fill"
+                      style={{ width: isVisible ? `${item.pct}%` : '0%' }}
+                    />
                   </div>
                 </div>
               ))}
             </div>
 
             <div className="toolbox-pills">
-              {TOOLBOX_PILLS.map((pill) => (
-                <span
-                  key={pill.label}
-                  className="toolbox-pill"
-                  style={{
-                    backgroundColor: pill.bg,
-                    borderColor: pill.border,
-                    color: pill.color,
-                  }}
-                >
-                  {pill.label}
+              {TOOLBOX_PILLS.map((label) => (
+                <span key={label} className="toolbox-pill">
+                  {label}
                 </span>
               ))}
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

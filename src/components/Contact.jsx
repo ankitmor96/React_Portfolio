@@ -11,6 +11,8 @@ import {
   Download,
 } from 'lucide-react';
 import { GitHubBrandIcon, LinkedInBrandIcon } from './TechIcons';
+import { useReveal } from '../utils/useReveal';
+import SpotlightCard from './SpotlightCard';
 
 const CONTACT_INFO = {
   email: 'ankitmor1811@gmail.com',
@@ -21,6 +23,7 @@ const CONTACT_INFO = {
 };
 
 const Contact = () => {
+  const [sectionRef, isVisible] = useReveal(0.14);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -83,9 +86,9 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-pad">
+    <section id="contact" ref={sectionRef} className="section-pad">
       <div className="container-xl">
-        <div className="section-head">
+        <div className={`section-head reveal-top ${isVisible ? 'visible' : ''}`}>
           <h2 className="section-title">
             Get in <span className="accent">Touch</span>
           </h2>
@@ -94,7 +97,7 @@ const Contact = () => {
           </p>
         </div>
 
-        <div className="contact-panel">
+        <SpotlightCard className={`contact-panel reveal-bottom ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '80ms' }}>
           <div className="contact-grid-2">
             {/* Left: Form */}
             <div>
@@ -192,7 +195,7 @@ const Contact = () => {
               <h3 className="card-heading-row" style={{ marginBottom: '0.5rem' }}>
                 <span>Contact Info</span>
               </h3>
-              <p style={{ color: '#9ca3af', fontSize: '0.92rem' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
                 Reach out directly via email, phone, or social links below.
               </p>
 
@@ -211,7 +214,7 @@ const Contact = () => {
                     aria-label="Copy email"
                     title="Copy email"
                   >
-                    {copied === 'email' ? <Check size={16} color="#4ade80" /> : <Copy size={16} />}
+                    {copied === 'email' ? <Check size={16} style={{ color: 'var(--accent)' }} /> : <Copy size={16} />}
                   </button>
                 </div>
 
@@ -229,7 +232,7 @@ const Contact = () => {
                     aria-label="Copy phone number"
                     title="Copy phone number"
                   >
-                    {copied === 'phone' ? <Check size={16} color="#4ade80" /> : <Copy size={16} />}
+                    {copied === 'phone' ? <Check size={16} style={{ color: 'var(--accent)' }} /> : <Copy size={16} />}
                   </button>
                 </div>
 
@@ -293,7 +296,7 @@ const Contact = () => {
               <div className="coffee-body">COFFEE</div>
             </div>
           </div>
-        </div>
+        </SpotlightCard>
       </div>
     </section>
   );

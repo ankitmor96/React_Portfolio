@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Code2, Download, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Code2, Download, Menu, X, ArrowUpRight, Command, Sun, Moon } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-const Header = () => {
+const Header = ({ theme, onToggleTheme, onOpenPalette }) => {
   const [activeSection, setActiveSection] = useState('home');
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -50,9 +50,9 @@ const Header = () => {
     <header className="navbar-root">
       <div className="navbar-inner">
         <a href="#home" onClick={(e) => scrollTo(e, '#home')} className="brand-link">
-          <Code2 size={24} className="led-glow" style={{ color: '#4ade80' }} />
+          <Code2 size={24} className="led-glow" style={{ color: 'var(--accent)' }} />
           <span>
-            ankit mor<span className="brand-cursor" aria-hidden="true" />
+            Ankit Mor<span className="brand-cursor" aria-hidden="true" />
           </span>
         </a>
 
@@ -78,6 +78,36 @@ const Header = () => {
         </nav>
 
         <div className="nav-right-actions">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="theme-mode-pill theme-controls-desktop"
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun size={15} style={{ color: 'var(--accent)' }} />
+                <span>Light</span>
+              </>
+            ) : (
+              <>
+                <Moon size={15} style={{ color: 'var(--accent)' }} />
+                <span>Dark</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenPalette}
+            className="btn-nav-ai btn-nav-ai-desktop"
+            title="Open Quick Navigation (Ctrl + K)"
+          >
+            <Command size={14} style={{ color: 'var(--accent)' }} />
+            <span className="kbd-hint">Ctrl+K</span>
+          </button>
+
           <a
             href="/assets/Ankit_Mor_Resume.pdf"
             download="Ankit_Mor_Resume.pdf"
@@ -117,16 +147,25 @@ const Header = () => {
               </li>
             );
           })}
-          <li style={{ marginTop: '0.5rem' }}>
+          <li style={{ marginTop: '0.5rem', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.6rem' }}>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="btn-outline-emerald"
+              style={{ width: '100%', padding: '0.72rem' }}
+            >
+              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+              <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+            </button>
             <a
               href="/assets/Ankit_Mor_Resume.pdf"
               download="Ankit_Mor_Resume.pdf"
               className="btn-emerald"
-              style={{ width: '100%' }}
+              style={{ width: '100%', padding: '0.72rem' }}
               onClick={() => setMobileOpen(false)}
             >
-              <Download size={17} />
-              <span>Download Resume</span>
+              <Download size={16} />
+              <span>Resume</span>
             </a>
           </li>
         </ul>

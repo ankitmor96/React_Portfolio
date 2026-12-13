@@ -6,16 +6,16 @@ const CURRENT_YEAR = new Date().getFullYear();
 
 const Footer = () => {
   return (
-    <footer className="footer-section bg-dev-pattern">
+    <footer className="footer-section">
       <div className="container-xl">
         <div className="footer-grid-3">
           {/* Brand Column */}
           <div>
             <div className="brand-link" style={{ fontSize: '1.3rem', marginBottom: '0.75rem' }}>
-              <Code2 size={24} className="led-glow" style={{ color: '#4ade80' }} />
-              <span>ankit mor</span>
+              <Code2 size={24} className="led-glow" style={{ color: 'var(--accent)' }} />
+              <span>Ankit Mor</span>
             </div>
-            <p style={{ color: '#d1d5db', fontSize: '0.94rem', maxWidth: '330px', lineHeight: 1.65 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.94rem', maxWidth: '330px', lineHeight: 1.65 }}>
               Building scalable MERN Stack web apps, RESTful APIs, and clean user experiences.
             </p>
             <div className="social-icon-row" style={{ marginTop: '1.25rem' }}>
@@ -93,7 +93,7 @@ const Footer = () => {
               <Download size={17} />
               <span>Resume &amp; Hiring</span>
             </h4>
-            <p style={{ color: '#d1d5db', fontSize: '0.92rem', marginBottom: '1rem', lineHeight: 1.6 }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', marginBottom: '1rem', lineHeight: 1.6 }}>
               Open to Full-Stack / MERN Developer roles. Grab a copy of my latest resume anytime.
             </p>
             <a
@@ -110,16 +110,16 @@ const Footer = () => {
 
         <div className="footer-bottom">
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
-            <span>© {CURRENT_YEAR} ankit mor. Crafted with</span>
-            <Heart size={15} color="#4ade80" fill="#4ade80" />
+            <span>© {CURRENT_YEAR} Ankit Mor. Crafted with</span>
+            <Heart size={15} style={{ color: 'var(--accent)', fill: 'var(--accent)' }} />
             <span>and</span>
-            <Coffee size={15} color="#4ade80" />
+            <Coffee size={15} style={{ color: 'var(--accent)' }} />
             <span>.</span>
           </div>
 
           <div style={{ display: 'flex', gap: '1.25rem' }}>
-            <a href="#home" style={{ color: '#9ca3af' }}>Back to Top</a>
-            <a href="https://github.com/ankitmor96/" target="_blank" rel="noopener noreferrer" style={{ color: '#9ca3af' }}>
+            <a href="#home" style={{ color: 'var(--text-muted)' }}>Back to Top</a>
+            <a href="https://github.com/ankitmor96/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text-muted)' }}>
               GitHub
             </a>
           </div>

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Code2, Mail, Download } from 'lucide-react';
+import { Code2, Mail, Download, Briefcase, Award, Camera } from 'lucide-react';
+import SpotlightCard from './SpotlightCard';
+import { GitHubBrandIcon, LinkedInBrandIcon } from './TechIcons';
 
 const ROLES = [
   'Full-Stack Developer — MERN Stack',
-  'Ex-Intern @ Techish Innovation (4 Months)',
+  'Ex-Intern @ Techish Innovation (6 Months)',
   'Node.js, Express & MongoDB Engineer',
   'React.js UI & REST API Builder',
 ];
@@ -20,11 +22,12 @@ const ASCII_EMBLEM = `    .-------.
 const HeroWorkspace = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [monitorTab, setMonitorTab] = useState('neofetch');
+  const [photoMissing, setPhotoMissing] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROLES.length);
-    }, 3200);
+    }, 3000);
     return () => clearInterval(timer);
   }, []);
 
@@ -36,57 +39,130 @@ const HeroWorkspace = () => {
 
   return (
     <section id="home" className="hero-root bg-dev-pattern">
-      <div className="container-xl">
-        <div className="hero-text-center">
-          <p className="hero-eyebrow">Hello World! I&apos;m</p>
-          <h1 className="hero-name">ankit mor</h1>
+      <div className="container-xl" style={{ position: 'relative', zIndex: 2 }}>
+        {/* Left Intro + Right Profile Photo Split */}
+        <div className="hero-split-grid">
+          <div className="hero-left-col">
+            <p className="hero-eyebrow">Hello World! I&apos;m</p>
+            <h1 className="hero-name">Ankit Mor</h1>
 
-          <div className="hero-role-rotator">
-            <span className="hero-status-dot" />
-            <span>{ROLES[roleIndex]}</span>
+            <div className="hero-role-rotator">
+              <span className="hero-status-dot" />
+              <span>{ROLES[roleIndex]}</span>
+            </div>
+
+            <p className="hero-desc">
+              I&apos;m a Full-Stack MERN Developer from Junagadh with a completed{' '}
+              <strong style={{ color: 'var(--accent)' }}>6-month internship at Techish Innovation</strong>. I build
+              responsive React interfaces, scalable Node.js &amp; Express REST APIs, and clean MongoDB-backed web apps.
+            </p>
+
+            <div className="hero-cta-row">
+              <a
+                href="#projects"
+                onClick={(e) => scrollToSection(e, 'projects')}
+                className="btn-emerald"
+              >
+                <Code2 size={18} />
+                <span>View Projects</span>
+              </a>
+
+              <a
+                href="#contact"
+                onClick={(e) => scrollToSection(e, 'contact')}
+                className="btn-outline-emerald"
+              >
+                <Mail size={18} />
+                <span>Contact Me</span>
+              </a>
+
+              <a
+                href="/assets/Ankit_Mor_Resume.pdf"
+                download="Ankit_Mor_Resume.pdf"
+                className="btn-outline-emerald btn-neutral-outline"
+              >
+                <Download size={18} />
+                <span>Resume PDF</span>
+              </a>
+            </div>
+
+            <div className="hero-social-strip">
+              <a
+                href="https://github.com/ankitmor96/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-pill"
+              >
+                <GitHubBrandIcon size={16} />
+                <span>GitHub</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/ankit-mor/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-pill"
+              >
+                <LinkedInBrandIcon size={16} />
+                <span>LinkedIn</span>
+              </a>
+            </div>
           </div>
 
-          <p className="hero-desc">
-            I&apos;m a Full-Stack MERN Developer from Junagadh with a completed 4-month internship at{' '}
-            <strong style={{ color: '#4ade80' }}>Techish Innovation</strong>. I build responsive React
-            interfaces, scalable Node.js &amp; Express REST APIs, and clean MongoDB-backed web apps.
-          </p>
+          {/* Right Side: Profile Photo Showcase */}
+          <div className="hero-right-col">
+            <div className="hero-photo-stage">
+              <div className="hero-photo-glow" aria-hidden="true" />
 
-          <div className="hero-cta-row">
-            <a
-              href="#projects"
-              onClick={(e) => scrollToSection(e, 'projects')}
-              className="btn-emerald"
-            >
-              <Code2 size={18} />
-              <span>View Projects</span>
-            </a>
+              <SpotlightCard className="hero-photo-card">
+                <div className="hero-photo-frame">
+                  {!photoMissing ? (
+                    <img
+                      src="/assets/profile.jpg"
+                      alt="Ankit Mor — Full-Stack MERN Developer"
+                      className="hero-photo-img"
+                      onError={() => setPhotoMissing(true)}
+                    />
+                  ) : (
+                    <div className="hero-photo-fallback">
+                      <div className="hero-photo-avatar-ring">AM</div>
+                      <div className="font-code" style={{ fontWeight: 800, color: 'var(--text-heading)', fontSize: '1.1rem' }}>
+                        Ankit Mor
+                      </div>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', maxWidth: '240px' }}>
+                        <Camera size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '5px', color: 'var(--accent)' }} />
+                        Add your photo at <code style={{ color: 'var(--accent)' }}>public/assets/profile.jpg</code>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </SpotlightCard>
 
-            <a
-              href="#contact"
-              onClick={(e) => scrollToSection(e, 'contact')}
-              className="btn-outline-emerald"
-            >
-              <Mail size={18} />
-              <span>Contact Me</span>
-            </a>
+              <div className="photo-float-badge photo-float-badge-top">
+                <Briefcase size={17} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                <div>
+                  <div className="font-code" style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-heading)' }}>
+                    6 Months Intern
+                  </div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Techish Innovation</div>
+                </div>
+              </div>
 
-            <a
-              href="/assets/Ankit_Mor_Resume.pdf"
-              download="Ankit_Mor_Resume.pdf"
-              className="btn-outline-emerald"
-              style={{ borderColor: '#374151', color: '#e5e7eb' }}
-            >
-              <Download size={18} />
-              <span>Resume PDF</span>
-            </a>
+              <div className="photo-float-badge photo-float-badge-bottom">
+                <Award size={17} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                <div>
+                  <div className="font-code" style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-heading)' }}>
+                    MERN Stack
+                  </div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>MongoDB · Express · React · Node</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Interactive Developer Desk Showcase */}
         <div className="workspace-stage">
-          <div className="ambient-glow-purple" />
-          <div className="ambient-glow-green" />
+          <div className="ambient-glow-soft" />
 
           <div className="desk-monitor-shell">
             {/* Sticky Notes */}
@@ -98,7 +174,7 @@ const HeroWorkspace = () => {
             <div className="sticky-note sticky-note-blue" aria-hidden="true">
               <strong>DONE:</strong>
               <br />
-              4mo Intern @ Techish Innovation
+              6mo Intern @ Techish Innovation
             </div>
 
             {/* Monitor Top Bar */}
@@ -138,40 +214,40 @@ const HeroWorkspace = () => {
               {monitorTab === 'neofetch' ? (
                 <div className="neofetch-specs">
                   <div className="spec-title">ankit_mor@mern-workspace</div>
-                  <div className="spec-divider">-----------------------------</div>
+                  <div className="spec-divider">--------------------------------</div>
                   <div className="spec-line">
                     <span className="spec-key">Role:</span> Full-Stack Developer (MERN)
                   </div>
                   <div className="spec-line">
-                    <span className="spec-key">Internship:</span> Techish Innovation (4 Months)
+                    <span className="spec-key">Internship:</span> Techish Innovation (6 Months)
                   </div>
                   <div className="spec-line">
                     <span className="spec-key">Location:</span> Junagadh, India
                   </div>
                   <div className="spec-line">
-                    <span className="spec-key">Education:</span> BCA (Distinction · 7.92 CGPA)
+                    <span className="spec-key">Degree:</span> Bachelor of Computer Application
                   </div>
                   <div className="spec-line">
                     <span className="spec-key">Core Stack:</span> MongoDB, Express, React, Node
                   </div>
                   <div className="spec-line">
-                    <span className="spec-key">Editor:</span> VS Code + GitHub Copilot
+                    <span className="spec-key">Tools:</span> Docker, AWS, GitHub Actions, Postman
                   </div>
                   <div className="spec-line">
                     <span className="spec-key">Status:</span>{' '}
-                    <span style={{ color: '#4ade80' }}>Open for Full-Stack Roles</span>
+                    <span style={{ color: 'var(--accent)' }}>Open for Full-Stack Roles</span>
                   </div>
                 </div>
               ) : (
                 <div className="neofetch-specs">
                   <div className="spec-title">$ cat experience/techish.json</div>
-                  <div className="spec-divider">-----------------------------</div>
+                  <div className="spec-divider">--------------------------------</div>
                   <div className="spec-line">{'{'}</div>
                   <div className="spec-line">
                     &nbsp;&nbsp;<span className="spec-key">&quot;company&quot;</span>: &quot;Techish Innovation&quot;,
                   </div>
                   <div className="spec-line">
-                    &nbsp;&nbsp;<span className="spec-key">&quot;duration&quot;</span>: &quot;4 Months&quot;,
+                    &nbsp;&nbsp;<span className="spec-key">&quot;duration&quot;</span>: &quot;6 Months&quot;,
                   </div>
                   <div className="spec-line">
                     &nbsp;&nbsp;<span className="spec-key">&quot;role&quot;</span>: &quot;Full-Stack Developer Intern&quot;,
@@ -180,7 +256,7 @@ const HeroWorkspace = () => {
                     &nbsp;&nbsp;<span className="spec-key">&quot;stack&quot;</span>: [&quot;React&quot;, &quot;Node.js&quot;, &quot;Express&quot;, &quot;MongoDB&quot;],
                   </div>
                   <div className="spec-line">
-                    &nbsp;&nbsp;<span className="spec-key">&quot;completed&quot;</span>: <span style={{ color: '#4ade80' }}>true</span>
+                    &nbsp;&nbsp;<span className="spec-key">&quot;completed&quot;</span>: <span style={{ color: 'var(--accent)' }}>true</span>
                   </div>
                   <div className="spec-line">{'}'}</div>
                 </div>
@@ -199,11 +275,11 @@ const HeroWorkspace = () => {
               </div>
               <div>
                 &nbsp;&nbsp;<span className="code-kw">const</span> stack ={' '}
-                <span className="code-str">&apos;MERN&apos;</span>;
+                <span className="code-str">&apos;MERN Stack&apos;</span>;
               </div>
               <div>
                 &nbsp;&nbsp;<span className="code-kw">const</span> intern ={' '}
-                <span className="code-str">&apos;Techish (4m)&apos;</span>;
+                <span className="code-str">&apos;Techish (6m)&apos;</span>;
               </div>
               <div style={{ marginTop: '0.35rem' }}>
                 &nbsp;&nbsp;<span className="code-kw">return</span> (
@@ -217,7 +293,7 @@ const HeroWorkspace = () => {
             </div>
           </div>
 
-          {/* Neon Desk Slab + Steaming Coffee Mug */}
+          {/* Desk Base Slab + Steaming Coffee Mug */}
           <div className="neon-desk-slab">
             <div className="desk-coffee-mug" aria-hidden="true">
               <div className="coffee-steam">

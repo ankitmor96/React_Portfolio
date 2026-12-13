@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Cpu, GitBranch, KeyRound, Send, Sparkles } from 'lucide-react';
+import { useReveal } from '../utils/useReveal';
+import SpotlightCard from './SpotlightCard';
 import {
   JsBadgeIcon,
   ReactBrandIcon,
@@ -156,24 +158,21 @@ const CATEGORIES = [
 
 const SkillsSection = () => {
   const [filter, setFilter] = useState('all');
+  const [sectionRef, isVisible] = useReveal(0.12);
 
   const visibleSkills =
     filter === 'all' ? SKILLS : SKILLS.filter((skill) => skill.category === filter);
 
   return (
-    <section id="skills" className="section-band section-pad">
+    <section id="skills" ref={sectionRef} className="section-band section-pad">
       <div className="container-xl">
-        <div className="section-head">
+        <div className={`section-head reveal-top ${isVisible ? 'visible' : ''}`}>
           <h2 className="section-title">
             My <span className="accent">Skills</span>
           </h2>
           <p className="section-subtitle">
-            <span style={{ color: '#4ade80', fontWeight: 600 }}>Full-stack developer</span> crafting
-            scalable web applications with{' '}
-            <span style={{ color: '#facc15', fontWeight: 600 }}>JavaScript</span>,{' '}
-            <span style={{ color: '#38bdf8', fontWeight: 600 }}>React</span>,{' '}
-            <span style={{ color: '#4ade80', fontWeight: 600 }}>Node.js</span>, and{' '}
-            <span style={{ color: '#34d399', fontWeight: 600 }}>MongoDB</span>.
+            <span style={{ color: 'var(--accent)', fontWeight: 600 }}>Full-stack developer</span> crafting
+            scalable web applications with JavaScript, React, Node.js, and MongoDB.
           </p>
         </div>
 
@@ -192,20 +191,26 @@ const SkillsSection = () => {
         </div>
 
         <div className="skills-grid-4">
-          {visibleSkills.map((skill) => (
-            <div
-              key={skill.name}
-              className="skill-tile"
-              style={{
-                '--tile-accent': skill.accent,
-                '--tile-glow': skill.glow,
-              }}
-            >
-              <div className="skill-tile-icon">{skill.icon}</div>
-              <h3 className="skill-tile-title">{skill.name}</h3>
-              <p className="skill-tile-sub">{skill.sub}</p>
-            </div>
-          ))}
+          {visibleSkills.map((skill, idx) => {
+            const directions = ['reveal-left', 'reveal-top', 'reveal-bottom', 'reveal-right'];
+            const dirClass = directions[idx % 4];
+            return (
+              <SpotlightCard
+                key={skill.name}
+                spotlightColor={skill.glow}
+                className={`skill-tile ${dirClass} ${isVisible ? 'visible' : ''}`}
+                style={{
+                  '--tile-accent': skill.accent,
+                  '--tile-glow': skill.glow,
+                  '--stagger-delay': `${Math.min(idx * 85, 680)}ms`,
+                }}
+              >
+                <div className="skill-tile-icon">{skill.icon}</div>
+                <h3 className="skill-tile-title">{skill.name}</h3>
+                <p className="skill-tile-sub">{skill.sub}</p>
+              </SpotlightCard>
+            );
+          })}
         </div>
       </div>
     </section>
