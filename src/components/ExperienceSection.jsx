@@ -18,7 +18,7 @@ const EDUCATION = [
     institution: 'Patel Kelavani Mandal (PKM)',
     location: 'Junagadh, India',
     duration: 'Jun 2023 – Jun 2026',
-    degree: 'BCA — Bachelor of Computer Application',
+    degree: 'BCA — Bachelor of Computer Applications',
     detail: 'First Class with Distinction',
     score: 'CGPA: 7.92 / 10',
   },
@@ -33,9 +33,9 @@ const EDUCATION = [
 ];
 
 const INTERNSHIP_DETAILS = [
-  'Completed a 6-month full-stack development internship building responsive React.js interfaces and production-ready RESTful APIs.',
-  'Engineered end-to-end features across the MERN stack (MongoDB, Express.js, React.js, Node.js) with secure middleware and clean schemas.',
-  'Collaborated in agile sprints using Git/GitHub workflows, Postman API testing, and modern cloud deployment pipelines.',
+  'Contributing to backend development, REST API integration, and database management across real-world production projects.',
+  'Building secure authentication flows, debugging issues, and developing end-to-end features using Node.js, Express.js, React.js, MongoDB & PostgreSQL.',
+  'Collaborating with the engineering team using Git/GitHub workflows, Postman API testing, and modern deployment platforms.',
 ];
 
 const ExperienceSection = () => {
@@ -60,12 +60,12 @@ const ExperienceSection = () => {
             Experience &amp; <span className="accent">Education</span>
           </h2>
           <p className="section-subtitle">
-            6 months of real-world industry internship experience paired with strong academic foundations in Computer Applications.
+            Hands-on industry internship experience at Techish Innovations paired with strong academic foundations in Computer Applications.
           </p>
         </div>
 
         <div className="exp-grid">
-          {/* Featured Internship Card: Techish Innovation (6 Months) */}
+          {/* Featured Internship Card: Techish Innovations */}
           <SpotlightCard
             as="article"
             role="button"
@@ -79,12 +79,12 @@ const ExperienceSection = () => {
             }}
             className={`exp-featured-card clickable-pop-card reveal-left ${isVisible ? 'visible' : ''}`}
             style={{ '--stagger-delay': '120ms' }}
-            aria-label="Open Techish Innovation 6-month internship details popup"
+            aria-label="Open Techish Innovations internship details popup"
           >
             <div className="exp-top-badges">
               <span className="exp-badge-completed">
                 <Briefcase size={14} />
-                <span>Completed Internship</span>
+                <span>August 2026 – Present</span>
               </span>
               <span className="exp-duration-pill">
                 <Calendar size={14} style={{ color: 'var(--accent)' }} />
@@ -92,7 +92,7 @@ const ExperienceSection = () => {
               </span>
             </div>
 
-            <h3 className="exp-company">Techish Innovation</h3>
+            <h3 className="exp-company">Techish Innovations</h3>
             <div className="exp-role">Full-Stack Developer Intern — MERN Stack</div>
 
             <ul className="exp-bullets">
@@ -106,7 +106,7 @@ const ExperienceSection = () => {
 
             <div className="project-tech-pills" style={{ marginTop: '1.35rem', justifyContent: 'space-between', alignItems: 'center' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-                {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Git & GitHub'].map((tag) => (
+                {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'REST APIs', 'Git & GitHub'].map((tag) => (
                   <span key={tag} className="project-tech-pill" style={{ color: 'var(--accent)', borderColor: 'var(--accent-border)' }}>
                     {tag}
                   </span>
@@ -157,23 +157,23 @@ const ExperienceSection = () => {
         </div>
       </div>
 
-      {/* Techish Innovation 6-Month Internship Popup Modal */}
+      {/* Techish Innovations Internship Popup Modal */}
       {showInternModal && (
         <div
           className="detail-modal-backdrop"
           onClick={() => setShowInternModal(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Techish Innovation Internship Details"
+          aria-label="Techish Innovations Internship Details"
         >
           <div className="detail-modal-box" onClick={(e) => e.stopPropagation()}>
             <div className="detail-modal-header">
               <div>
                 <div className="exp-badge-completed" style={{ marginBottom: '0.65rem' }}>
                   <Briefcase size={14} />
-                  <span>6 Months Completed Internship</span>
+                  <span>August 2026 – Present · 6 Months</span>
                 </div>
-                <h3 className="exp-company">Techish Innovation</h3>
+                <h3 className="exp-company">Techish Innovations</h3>
                 <div className="exp-role">Full-Stack Developer Intern — MERN Stack</div>
               </div>
 
@@ -197,7 +197,7 @@ const ExperienceSection = () => {
             </ul>
 
             <div className="project-tech-pills" style={{ marginTop: '1.35rem' }}>
-              {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs', 'Postman', 'Git & GitHub'].map((tag) => (
+              {['React.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'REST APIs', 'Postman', 'Git & GitHub'].map((tag) => (
                 <span key={tag} className="project-tech-pill" style={{ color: 'var(--accent)', borderColor: 'var(--accent-border)' }}>
                   {tag}
                 </span>

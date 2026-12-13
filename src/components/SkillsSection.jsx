@@ -15,6 +15,7 @@ import {
   DockerBrandIcon,
   AwsBrandIcon,
   MysqlBrandIcon,
+  PostgresBrandIcon,
 } from './TechIcons';
 
 const SKILLS = [
@@ -83,7 +84,7 @@ const SKILLS = [
     icon: <Css3BrandIcon size={40} />,
   },
   {
-    name: 'Bootstrap5',
+    name: 'Bootstrap 5',
     sub: 'Responsive UI Framework',
     category: 'frontend',
     accent: '#c084fc',
@@ -97,6 +98,14 @@ const SKILLS = [
     accent: '#4ade80',
     glow: 'rgba(74, 222, 128, 0.22)',
     icon: <KeyRound size={38} color="#4ade80" />,
+  },
+  {
+    name: 'PostgreSQL',
+    sub: 'Relational SQL Database',
+    category: 'cloud',
+    accent: '#60a5fa',
+    glow: 'rgba(96, 165, 250, 0.22)',
+    icon: <PostgresBrandIcon size={40} />,
   },
   {
     name: 'MySQL',

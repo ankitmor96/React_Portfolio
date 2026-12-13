@@ -23,33 +23,33 @@ const PROJECTS = [
     id: 'cartbit-food',
     title: 'CartBit-Food',
     category: 'backend',
-    liveUrl: 'https://cartbit-backend-project7v52.onrender.com/',
+    liveUrl: 'https://cartbit-backend-project-7v52.onrender.com',
     githubUrl: 'https://github.com/ankitmor96/',
     description:
       'Food ordering backend supporting full CRUD for users, restaurants, providers, foods, categories, and orders with Razorpay payment integration.',
     highlights: [
-      'Built modular RESTful APIs for users, restaurants, food providers, categories, and order management.',
-      'Integrated Razorpay payment gateway with secure order verification & status updates.',
-      'Structured MongoDB Atlas & Compass collections for reliable relational food-order workflows.',
+      'Developed a food ordering backend with CRUD operations for users, restaurants, providers, foods, categories, and orders.',
+      'Integrated Razorpay payments and secure order management.',
+      'Structured MongoDB Atlas & Compass collections for reliable food-order workflows.',
     ],
-    technologies: ['Node.js', 'Express.js', 'MongoDB Atlas', 'Razorpay API'],
+    technologies: ['Node.js', 'Express.js', 'MongoDB (Atlas, Compass)', 'Razorpay API'],
     icon: <UtensilsCrossed size={20} />,
     previewType: 'cartbit',
   },
   {
     id: 'jwt-auth',
-    title: 'Jwt - Authentication',
+    title: 'JWT - Authentication',
     category: 'backend',
     liveUrl: 'https://jwt-authentication-3-865a.onrender.com',
     githubUrl: 'https://github.com/ankitmor96/',
     description:
       'Secure authentication & authorization API featuring user registration, login/logout flows, Bcrypt password hashing, and protected JWT middleware routes.',
     highlights: [
-      'Implemented registration, login, and logout endpoints with strict input validation.',
-      'Used Bcrypt password hashing and signed JWT tokens for stateless session security.',
-      'Protected private endpoints with custom Express authorization middleware.',
+      'Built a secure user authentication and authorization system with registration, login, and logout.',
+      'Used Bcrypt for password hashing and JWT token-based authentication.',
+      'Applied middleware-based protected routes with Express.js and MongoDB Compass.',
     ],
-    technologies: ['Node.js', 'Express.js', 'MongoDB', 'Bcrypt', 'JWT'],
+    technologies: ['Node.js', 'Express.js', 'MongoDB (Compass)', 'Bcrypt', 'JWT'],
     icon: <ShieldCheck size={20} />,
     previewType: 'jwt',
   },
@@ -64,25 +64,25 @@ const PROJECTS = [
     highlights: [
       'Interactive multi-topic quiz engine with real-time question navigation.',
       'Dynamic score tracking and instant result breakdown at completion.',
-      'Responsive mobile-first layout built with Bootstrap5 and clean ES6+ JavaScript.',
+      'Responsive mobile-first layout built with Bootstrap 5 and clean ES6+ JavaScript.',
     ],
-    technologies: ['JavaScript (ES6+)', 'HTML5', 'Bootstrap5', 'CSS3'],
+    technologies: ['JavaScript (ES6+)', 'HTML5', 'Bootstrap 5', 'CSS3'],
     icon: <HelpCircle size={20} />,
     previewType: 'quiz',
   },
   {
     id: 'portfolio-v1',
-    title: 'Portfolio Website (v1)',
+    title: 'Portfolio',
     category: 'frontend',
-    liveUrl: 'https://wonderful-portfolios.netlify.app',
+    liveUrl: 'https://react-portfolio-omega-kohl.vercel.app',
     githubUrl: 'https://github.com/ankitmor96/',
     description:
-      'Responsive personal developer portfolio website showcasing early frontend craftsmanship, clean layout structure, and mobile-first UI design.',
+      'Responsive personal portfolio website built with modern UI design, clean architecture, and interactive project showcases.',
     highlights: [
-      'Designed and deployed a clean, responsive personal portfolio website.',
-      'Structured project showcases, skills, and contact links with Bootstrap5 & CSS3.',
+      'Developed a responsive personal portfolio website deployed on Vercel.',
+      'Implemented modern UI design with HTML5, CSS3, Bootstrap 5, and JavaScript.',
     ],
-    technologies: ['HTML5', 'CSS3', 'Bootstrap5', 'JavaScript'],
+    technologies: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript'],
     icon: <Layout size={20} />,
     previewType: 'portfolio',
   },
@@ -189,8 +189,8 @@ const ProjectPreviewArt = ({ type }) => {
       </div>
       <div style={{ textAlign: 'center' }}>
         <div style={{ color: 'var(--accent)', fontSize: '0.72rem' }}>Hello, I&apos;m</div>
-        <div style={{ color: '#f8fafc', fontWeight: 800, fontSize: '1.1rem' }}>Ankit Mor — v1</div>
-        <div style={{ color: '#94a3b8', fontSize: '0.7rem' }}>HTML5 · CSS3 · Bootstrap5 · JS</div>
+        <div style={{ color: '#f8fafc', fontWeight: 800, fontSize: '1.1rem' }}>Ankit Mor — Portfolio</div>
+        <div style={{ color: '#94a3b8', fontSize: '0.7rem' }}>HTML5 · CSS3 · Bootstrap 5 · JS</div>
       </div>
     </div>
   );

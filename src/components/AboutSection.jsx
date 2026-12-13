@@ -9,6 +9,8 @@ const TOOLBOX_PILLS = [
   'Node.js',
   'Express.js',
   'MongoDB',
+  'PostgreSQL',
+  'MySQL',
   'TypeScript',
   'RESTful APIs',
   'JWT & OAuth 2.0',
@@ -18,8 +20,8 @@ const TOOLBOX_PILLS = [
 
 const PROFICIENCY = [
   { label: 'Backend (Node.js, Express, REST APIs, Auth)', pct: 90 },
-  { label: 'Frontend (React.js, JS ES6+, HTML5/CSS3)', pct: 85 },
-  { label: 'Databases & Cloud (MongoDB, MySQL, Docker, AWS)', pct: 82 },
+  { label: 'Frontend (React.js, JS ES6+, HTML5, CSS3, Bootstrap 5)', pct: 85 },
+  { label: 'Databases & Cloud (MongoDB, MySQL, PostgreSQL, Docker, AWS)', pct: 84 },
 ];
 
 const AboutSection = () => {
@@ -27,7 +29,7 @@ const AboutSection = () => {
   const monthsCount = useCountUp(6, isVisible, 900);
   const apisCount = useCountUp(400, isVisible, 1250);
   const projectsCount = useCountUp(10, isVisible, 1000);
-  const techCount = useCountUp(16, isVisible, 1100);
+  const techCount = useCountUp(17, isVisible, 1100);
 
   return (
     <section id="about" ref={sectionRef} className="section-band section-pad">
@@ -45,7 +47,7 @@ const AboutSection = () => {
         <div className="stats-strip-4">
           <SpotlightCard className={`stat-counter-card reveal-left ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '80ms' }}>
             <div className="stat-counter-num">{monthsCount} Months</div>
-            <div className="stat-counter-label">Internship @ Techish Innovation</div>
+            <div className="stat-counter-label">Intern @ Techish Innovations</div>
           </SpotlightCard>
           <SpotlightCard className={`stat-counter-card reveal-top ${isVisible ? 'visible' : ''}`} style={{ '--stagger-delay': '200ms' }}>
             <div className="stat-counter-num">{apisCount}+</div>
@@ -76,18 +78,18 @@ const AboutSection = () => {
 
             <p className="about-bio-p">
               I&apos;m a Full-Stack Developer specializing in the MERN stack (MongoDB, Express.js, React.js, and Node.js),
-              with hands-on industry experience gained during my <strong style={{ color: 'var(--accent)' }}>6-month internship at Techish Innovation</strong>.
+              currently working as a Full-Stack Developer Intern at <strong style={{ color: 'var(--accent)' }}>Techish Innovations</strong> (August 2026 – Present · 6 Months).
             </p>
 
             <p className="about-bio-p">
-              I enjoy turning ideas into reliable, scalable web applications—from designing secure JWT &amp; OAuth 2.0 authentication
-              and Razorpay payment workflows to crafting clean, responsive React UIs.
+              I have hands-on experience building responsive web apps, REST APIs, authentication systems (JWT &amp; OAuth 2.0),
+              Razorpay payment integrations, and working across MongoDB, MySQL, and PostgreSQL databases.
             </p>
 
             <div className="about-quick-facts">
               <div className="quick-fact-item">
                 <div className="quick-fact-label">Internship</div>
-                <div className="quick-fact-val" style={{ color: 'var(--accent)' }}>Techish Innovation (6m)</div>
+                <div className="quick-fact-val" style={{ color: 'var(--accent)' }}>Techish Innovations (6m)</div>
               </div>
               <div className="quick-fact-item">
                 <div className="quick-fact-label">Specialization</div>

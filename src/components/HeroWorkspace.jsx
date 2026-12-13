@@ -5,7 +5,7 @@ import { GitHubBrandIcon, LinkedInBrandIcon } from './TechIcons';
 
 const ROLES = [
   'Full-Stack Developer — MERN Stack',
-  'Ex-Intern @ Techish Innovation (6 Months)',
+  'Full-Stack Developer Intern @ Techish Innovations',
   'Node.js, Express & MongoDB Engineer',
   'React.js UI & REST API Builder',
 ];
@@ -52,9 +52,9 @@ const HeroWorkspace = () => {
             </div>
 
             <p className="hero-desc">
-              I&apos;m a Full-Stack MERN Developer from Junagadh with a completed{' '}
-              <strong style={{ color: 'var(--accent)' }}>6-month internship at Techish Innovation</strong>. I build
-              responsive React interfaces, scalable Node.js &amp; Express REST APIs, and clean MongoDB-backed web apps.
+              MERN Stack developer with hands-on experience building responsive web apps, REST APIs, and
+              full-stack projects—currently working as a Full-Stack Developer Intern at{' '}
+              <strong style={{ color: 'var(--accent)' }}>Techish Innovations</strong> (August 2026 – Present).
             </p>
 
             <div className="hero-cta-row">
@@ -141,9 +141,9 @@ const HeroWorkspace = () => {
                 <Briefcase size={17} style={{ color: 'var(--accent)', flexShrink: 0 }} />
                 <div>
                   <div className="font-code" style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-heading)' }}>
-                    6 Months Intern
+                    Techish Innovations
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Techish Innovation</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>Aug 2026 – Present · 6m</div>
                 </div>
               </div>
 
@@ -153,7 +153,7 @@ const HeroWorkspace = () => {
                   <div className="font-code" style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text-heading)' }}>
                     MERN Stack
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>MongoDB · Express · React · Node</div>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>MongoDB · MySQL · PostgreSQL</div>
                 </div>
               </div>
             </div>
@@ -172,9 +172,9 @@ const HeroWorkspace = () => {
               Ship clean REST APIs &amp; React UI
             </div>
             <div className="sticky-note sticky-note-blue" aria-hidden="true">
-              <strong>DONE:</strong>
+              <strong>INTERN:</strong>
               <br />
-              6mo Intern @ Techish Innovation
+              Techish Innovations (Aug 2026–Now)
             </div>
 
             {/* Monitor Top Bar */}
@@ -219,16 +219,16 @@ const HeroWorkspace = () => {
                     <span className="spec-key">Role:</span> Full-Stack Developer (MERN)
                   </div>
                   <div className="spec-line">
-                    <span className="spec-key">Internship:</span> Techish Innovation (6 Months)
+                    <span className="spec-key">Internship:</span> Techish Innovations (Aug 2026 – Present)
                   </div>
                   <div className="spec-line">
                     <span className="spec-key">Location:</span> Junagadh, India
                   </div>
                   <div className="spec-line">
-                    <span className="spec-key">Degree:</span> Bachelor of Computer Application
+                    <span className="spec-key">Degree:</span> Bachelor of Computer Applications
                   </div>
                   <div className="spec-line">
-                    <span className="spec-key">Core Stack:</span> MongoDB, Express, React, Node
+                    <span className="spec-key">Databases:</span> MongoDB, MySQL, PostgreSQL
                   </div>
                   <div className="spec-line">
                     <span className="spec-key">Tools:</span> Docker, AWS, GitHub Actions, Postman
@@ -244,7 +244,10 @@ const HeroWorkspace = () => {
                   <div className="spec-divider">--------------------------------</div>
                   <div className="spec-line">{'{'}</div>
                   <div className="spec-line">
-                    &nbsp;&nbsp;<span className="spec-key">&quot;company&quot;</span>: &quot;Techish Innovation&quot;,
+                    &nbsp;&nbsp;<span className="spec-key">&quot;company&quot;</span>: &quot;Techish Innovations&quot;,
+                  </div>
+                  <div className="spec-line">
+                    &nbsp;&nbsp;<span className="spec-key">&quot;period&quot;</span>: &quot;August 2026 – Present&quot;,
                   </div>
                   <div className="spec-line">
                     &nbsp;&nbsp;<span className="spec-key">&quot;duration&quot;</span>: &quot;6 Months&quot;,
@@ -253,10 +256,7 @@ const HeroWorkspace = () => {
                     &nbsp;&nbsp;<span className="spec-key">&quot;role&quot;</span>: &quot;Full-Stack Developer Intern&quot;,
                   </div>
                   <div className="spec-line">
-                    &nbsp;&nbsp;<span className="spec-key">&quot;stack&quot;</span>: [&quot;React&quot;, &quot;Node.js&quot;, &quot;Express&quot;, &quot;MongoDB&quot;],
-                  </div>
-                  <div className="spec-line">
-                    &nbsp;&nbsp;<span className="spec-key">&quot;completed&quot;</span>: <span style={{ color: 'var(--accent)' }}>true</span>
+                    &nbsp;&nbsp;<span className="spec-key">&quot;stack&quot;</span>: [&quot;React&quot;, &quot;Node.js&quot;, &quot;Express&quot;, &quot;MongoDB&quot;, &quot;PostgreSQL&quot;]
                   </div>
                   <div className="spec-line">{'}'}</div>
                 </div>

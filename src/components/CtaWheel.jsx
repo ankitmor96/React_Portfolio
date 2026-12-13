@@ -87,9 +87,9 @@ const CtaWheel = () => {
           >
             <div className="cta-orbit-badge">
               <Briefcase size={13} />
-              <span>6 Months Completed</span>
+              <span>Aug 2026 – Present · 6m</span>
             </div>
-            <div className="cta-orbit-title">Techish Innovation</div>
+            <div className="cta-orbit-title">Techish Innovations</div>
             <p className="cta-orbit-sub">
               Full-Stack MERN Internship building production UI &amp; REST APIs.
             </p>
@@ -157,7 +157,7 @@ const CtaWheel = () => {
             </div>
             <div className="cta-orbit-title">Modern React &amp; AI</div>
             <p className="cta-orbit-sub">
-              React.js, ES6+, TypeScript, Docker, AWS &amp; ChatGPT / HF APIs.
+              React.js, ES6+, TypeScript, Docker, AWS &amp; PostgreSQL.
             </p>
           </SpotlightCard>
 

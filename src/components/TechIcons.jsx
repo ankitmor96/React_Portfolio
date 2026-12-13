@@ -134,3 +134,17 @@ export const MysqlBrandIcon = ({ size = 36 }) => (
     <path d="M10 24v10c0 2.8 6.3 5 14 5s14-2.2 14-5V24" stroke="#F59E0B" strokeWidth="2.4" />
   </svg>
 );
+
+export const PostgresBrandIcon = ({ size = 36 }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <path
+      d="M14 18c0-6.5 4.5-11 10-11s10 4.5 10 11c0 5.5-2.8 11-5 14.5-.9 1.4-1.8 4.5-2.5 6.5-.4 1.2-2.2 1.2-2.5 0-.7-2-1.6-5.1-2.5-6.5-2.2-3.5-5-9-5-14.5z"
+      fill="rgba(59, 130, 246, 0.16)"
+      stroke="#60A5FA"
+      strokeWidth="2.4"
+    />
+    <circle cx="20.5" cy="17.5" r="1.6" fill="#93C5FD" />
+    <circle cx="27.5" cy="17.5" r="1.6" fill="#93C5FD" />
+    <path d="M24 21v12" stroke="#60A5FA" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);

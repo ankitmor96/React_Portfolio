@@ -12,6 +12,7 @@ import {
   DockerBrandIcon,
   AwsBrandIcon,
   MysqlBrandIcon,
+  PostgresBrandIcon,
 } from './TechIcons';
 
 const MARQUEE_TECHS = [
@@ -20,10 +21,11 @@ const MARQUEE_TECHS = [
   { name: 'Node.js', icon: <NodeBrandIcon size={24} /> },
   { name: 'Express.js', icon: <ExpressBrandIcon size={24} /> },
   { name: 'MongoDB', icon: <MongoBrandIcon size={24} /> },
+  { name: 'PostgreSQL', icon: <PostgresBrandIcon size={24} /> },
   { name: 'TypeScript', icon: <TypeScriptBrandIcon size={22} /> },
   { name: 'HTML5', icon: <Html5BrandIcon size={24} /> },
   { name: 'CSS3', icon: <Css3BrandIcon size={24} /> },
-  { name: 'Bootstrap5', icon: <BootstrapBrandIcon size={22} /> },
+  { name: 'Bootstrap 5', icon: <BootstrapBrandIcon size={22} /> },
   { name: 'MySQL', icon: <MysqlBrandIcon size={24} /> },
   { name: 'Docker', icon: <DockerBrandIcon size={24} /> },
   { name: 'AWS EC2', icon: <AwsBrandIcon size={24} /> },
